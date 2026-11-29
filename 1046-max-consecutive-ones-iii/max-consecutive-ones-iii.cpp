@@ -1,37 +1,36 @@
 class Solution {
 public:
     int longestOnes(vector<int>& nums, int k) {
-
-        int n = nums.size();
-        int zeroes = 0;
-        unordered_map<int,int> f;
-        int low = 0;
-        int high = 0;
-        int res = 0;   // FIX
-
-        for(high = 0; high < n; high++)
+        int i=0;
+        int j=0;
+        int maxLen=0;
+        int zeroes=0;
+        int n=nums.size();
+        while(j<n)
         {
-            f[nums[high]]++;
-
-            if(nums[high] == 0)
-                zeroes++;
-
-            while(zeroes > k)
+            if(nums[j]==0)
             {
-                if(nums[low] == 0)   // FIX: decrease zero count
-                    zeroes--;
-
-                f[nums[low]]--;
-                if(f[nums[low]] == 0)
-                    f.erase(nums[low]);
-
-                low++;
+                zeroes++;
             }
-
-            int len = high - low + 1;
-            res = max(res, len);
+            if(zeroes<=k)
+            {
+                maxLen=max(maxLen,j-i+1);
+                j++;
+            }
+            else if(zeroes>k)
+            {
+                while(zeroes>k)
+                {
+                    if(nums[i]==0)
+                    {
+                        zeroes--;
+                    }
+                    i++;
+                }
+                j++;
+            }
         }
-
-        return res;
+        return maxLen;
+        
     }
 };
