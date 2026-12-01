@@ -2,33 +2,48 @@ class Solution {
 public:
     vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) {
 
-        stack<int> st;
-        unordered_map<int,int> mp;
+        int n = nums2.size();
+        stack<int> s;
+        vector<int> v;
+        unordered_map<int,int> mpp;
 
-        // Find next greater for every element in nums2
-        for(int i = nums2.size()-1; i >= 0; i--)
+        for(int i = n-1; i >= 0; i--)
         {
-            while(!st.empty() && st.top() <= nums2[i])
+            if(s.size() == 0)
             {
-                st.pop();
+                mpp[nums2[i]] = -1;
             }
 
-            if(st.empty())
-                mp[nums2[i]] = -1;
-            else
-                mp[nums2[i]] = st.top();
+            else if(s.size() > 0 && s.top() > nums2[i])
+            {
+                mpp[nums2[i]] = s.top();
+            }
 
-            st.push(nums2[i]);
+            else if(s.size() > 0 && s.top() <= nums2[i])
+            {
+                while(s.size() > 0 && s.top() <= nums2[i])
+                {
+                    s.pop();
+                }
+
+                if(s.size() == 0)
+                {
+                    mpp[nums2[i]] = -1;
+                }
+                else
+                {
+                    mpp[nums2[i]] = s.top();
+                }
+            }
+
+            s.push(nums2[i]);
         }
 
-        vector<int> ans;
-
-        // Get answers for nums1
         for(int i = 0; i < nums1.size(); i++)
         {
-            ans.push_back(mp[nums1[i]]);
+            v.push_back(mpp[nums1[i]]);
         }
 
-        return ans;
+        return v;
     }
 };
